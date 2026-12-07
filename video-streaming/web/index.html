@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11131b" />
+    <title>Streamline video library</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Streamline home">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span>streamline</span>
+      </a>
+      <div class="top-actions">
+        <span class="stream-state"><i></i> Local streaming server</span>
+        <button class="add-video-button" id="addVideoButton" type="button">＋ Add video</button>
+        <input id="videoInput" type="file" accept=".mp4,.m4v,.webm,.ogg,.ogv,.mov,video/*" hidden />
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="main-column">
+        <div class="section-label"><span>YOUR LIBRARY</span><span class="library-count" id="libraryCount">0 videos</span></div>
+        <div class="player-frame">
+          <video id="videoPlayer" controls playsinline preload="metadata" hidden></video>
+          <div class="player-empty" id="playerEmpty">
+            <div class="play-orb"><span>▶</span></div>
+            <strong>Select a video to start streaming</strong>
+            <span>Video data is delivered in byte-range chunks as you watch.</span>
+            <button class="empty-add-button" id="emptyAddButton" type="button">Add your first video</button>
+          </div>
+          <div class="player-overlay" id="playerOverlay" hidden>
+            <span class="live-dot"></span><span id="streamStatus">Ready to stream</span>
+          </div>
+        </div>
+
+        <div class="now-playing">
+          <div class="video-details">
+            <p class="eyebrow">NOW PLAYING</p>
+            <h1 id="currentTitle">Nothing selected</h1>
+            <p id="currentMeta">Choose a video from your library or add a new file.</p>
+          </div>
+          <div class="stream-metrics">
+            <div><span>DELIVERY</span><strong>HTTP Range</strong></div>
+            <div><span>BUFFERED</span><strong id="bufferedTime">—</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="library-panel">
+        <div class="library-heading">
+          <div><h2>Video library</h2><p>Your locally stored videos</p></div>
+          <button class="refresh-button" id="refreshButton" type="button" aria-label="Refresh video library">↻</button>
+        </div>
+        <label class="search-field">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search videos" aria-label="Search videos" />
+        </label>
+        <div class="video-list" id="videoList"></div>
+        <div class="library-empty" id="libraryEmpty" hidden>
+          <div aria-hidden="true">▧</div>
+          <strong>No videos in your library</strong>
+          <span>Add an MP4 or WebM file to start streaming.</span>
+        </div>
+        <p class="library-note"><span>ⓘ</span> Supported formats: MP4, WebM, OGG, MOV</p>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

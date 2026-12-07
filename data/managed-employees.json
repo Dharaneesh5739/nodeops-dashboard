@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "dfaa",
+    "email": "sfas@fa",
+    "department": "it",
+    "role": "dfd"
+  },
+  {
+    "id": 2,
+    "name": "ada",
+    "email": "afda@ef",
+    "department": "sd",
+    "role": "fda"
+  },
+  {
+    "id": 3,
+    "name": "dd",
+    "email": "dd@d",
+    "department": "it",
+    "role": "ds"
+  }
+]

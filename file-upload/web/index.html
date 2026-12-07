@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <title>File upload dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CloudStore home">
+        <span class="brand-icon" aria-hidden="true">↥</span>
+        <span>CloudStore</span>
+      </a>
+      <div class="topbar-meta"><span class="secure-dot"></span> Private file workspace</div>
+    </header>
+
+    <main class="page">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h1>File uploads</h1>
+          <p class="subtitle">Upload, manage, and keep track of your files in one place.</p>
+        </div>
+        <div class="storage-badge"><span aria-hidden="true">◈</span> Streamed securely</div>
+      </section>
+
+      <section class="dropzone" id="dropzone" aria-label="File drop area">
+        <input id="fileInput" type="file" multiple hidden />
+        <div class="upload-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="presentation">
+            <path d="M24 32V9m0 0-9 9m9-9 9 9M9 29v10h30V29" />
+          </svg>
+        </div>
+        <h2>Drag and drop your files here</h2>
+        <p>or <button class="text-button" id="browseButton" type="button">browse files</button> from your computer</p>
+        <span class="drop-hint">Large files upload in resumable chunks</span>
+      </section>
+
+      <section class="uploads-section">
+        <div class="section-heading">
+          <div>
+            <h2>Your uploads <span class="count-badge" id="uploadCount">0</span></h2>
+            <p>Pause, resume, or cancel uploads at any time.</p>
+          </div>
+          <button class="button button-outline" id="clearCompletedButton" type="button" disabled>Clear completed</button>
+        </div>
+        <div class="upload-list" id="uploadList"></div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-symbol" aria-hidden="true">▤</div>
+          <strong>No uploads yet</strong>
+          <span>Your files will appear here as soon as you add them.</span>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span class="footer-lock" aria-hidden="true">▣</span>
+        Uploads are streamed directly to this computer and saved in the project data folder.
+      </footer>
+    </main>
+  </body>
+</html>

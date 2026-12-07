@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <title>File compression dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ZipStream home">
+        <span class="brand-icon" aria-hidden="true">⌁</span>
+        <span>ZipStream</span>
+      </a>
+      <div class="topbar-meta"><span class="status-dot"></span> Transform stream ready</div>
+    </header>
+
+    <main class="page">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">STREAMING UTILITIES</p>
+          <h1>File compression</h1>
+          <p class="subtitle">Compress files with Node.js streams and track the size savings as they happen.</p>
+        </div>
+        <div class="stream-badge"><span aria-hidden="true">↯</span> Gzip · Transform stream</div>
+      </section>
+
+      <section class="dropzone" id="dropzone" aria-label="File compression drop area">
+        <input id="fileInput" type="file" multiple hidden />
+        <div class="upload-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="presentation">
+            <path d="M24 9v23m0 0 9-9m-9 9-9-9M9 29v10h30V29" />
+          </svg>
+        </div>
+        <h2>Drop files to compress</h2>
+        <p>or <button class="text-button" id="browseButton" type="button">browse your computer</button></p>
+        <span class="drop-hint">Files are compressed as a stream and never loaded whole on the server</span>
+      </section>
+
+      <section class="compression-section">
+        <div class="section-heading">
+          <div>
+            <h2>Compression jobs <span class="count-badge" id="compressionCount">0</span></h2>
+            <p>Watch processing progress, compare sizes, and download the gzip file.</p>
+          </div>
+        </div>
+        <div class="compression-list" id="compressionList"></div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-symbol" aria-hidden="true">▤</div>
+          <strong>No files yet</strong>
+          <span>Choose a file above to see live compression results.</span>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span aria-hidden="true">ⓘ</span>
+        Original and compressed byte counts are measured in the server-side stream pipeline.
+      </footer>
+    </main>
+  </body>
+</html>

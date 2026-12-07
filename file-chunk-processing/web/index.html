@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <title>File chunk processing</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ChunkFlow home">
+        <span class="brand-icon" aria-hidden="true">▥</span>
+        <span>ChunkFlow</span>
+      </a>
+      <div class="topbar-meta"><span class="status-dot"></span> Buffer pipeline ready</div>
+    </header>
+
+    <main class="page">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">STREAMING WORKSPACE</p>
+          <h1>File chunk processing</h1>
+          <p class="subtitle">Split large files into Buffer chunks, reassemble them in order, and verify the result.</p>
+        </div>
+        <div class="pipeline-badge"><span aria-hidden="true">↯</span> Chunk · Buffer · Combine</div>
+      </section>
+
+      <div class="notice" id="notice" role="status" hidden></div>
+
+      <section class="dropzone" id="dropzone" aria-label="File chunk upload area">
+        <input id="fileInput" type="file" multiple hidden />
+        <div class="upload-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="presentation">
+            <path d="M24 8v22m0 0 9-9m-9 9-9-9M9 29v10h30V29" />
+          </svg>
+        </div>
+        <h2>Drop files to process in chunks</h2>
+        <p>or <button class="text-button" id="browseButton" type="button">browse your computer</button></p>
+        <div class="drop-controls">
+          <span>Chunk size</span>
+          <select id="chunkSize" aria-label="Chunk size">
+            <option value="65536">64 KB</option>
+            <option value="262144">256 KB</option>
+            <option value="1048576" selected>1 MB</option>
+          </select>
+          <span class="drop-hint">Up to 2 GB per file</span>
+        </div>
+      </section>
+
+      <section class="jobs-section">
+        <div class="section-heading">
+          <div>
+            <h2>Processing jobs <span class="count-badge" id="jobCount">0</span></h2>
+            <p>Each chunk is buffered, stored in order, and combined into the original file.</p>
+          </div>
+          <button class="icon-button" id="refreshButton" type="button" aria-label="Refresh jobs">↻</button>
+        </div>
+        <div class="job-list" id="jobList"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-symbol" aria-hidden="true">▤</div>
+          <strong>No processing jobs</strong>
+          <span>Choose a file above to begin chunk processing.</span>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span aria-hidden="true">ⓘ</span>
+        Reassembled output is checked against the uploaded bytes with SHA-256.
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Employee directory</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="PeopleDesk home">
+        <span class="brand-mark">P</span>
+        <span>PeopleDesk</span>
+      </a>
+      <div class="topbar-right">
+        <span class="connection"><i></i> Employee system</span>
+        <span class="profile-avatar" aria-label="Administrator">AD</span>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">PEOPLE OPERATIONS</p>
+          <h1>Employee directory</h1>
+          <p class="subtitle">Manage your team and keep employee information up to date.</p>
+        </div>
+        <button class="button button-primary" id="addEmployeeButton" type="button">
+          <span aria-hidden="true">＋</span> Add employee
+        </button>
+      </section>
+
+      <section class="metrics" aria-label="Employee summary">
+        <article class="metric-card">
+          <span class="metric-icon icon-violet" aria-hidden="true">♙</span>
+          <div><p>Total employees</p><strong id="totalEmployees">—</strong></div>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon icon-blue" aria-hidden="true">▦</span>
+          <div><p>Departments</p><strong id="totalDepartments">—</strong></div>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon icon-green" aria-hidden="true">✓</span>
+          <div><p>System status</p><strong class="status-text">Connected</strong></div>
+        </article>
+      </section>
+
+      <section class="directory-card">
+        <div class="directory-heading">
+          <div>
+            <h2>All employees <span class="record-count" id="recordCount">0</span></h2>
+            <p>Your employee records, stored securely in the local data file.</p>
+          </div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search employees" aria-label="Search employees" />
+          </label>
+        </div>
+
+        <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">EMPLOYEE</th>
+                <th scope="col">DEPARTMENT</th>
+                <th scope="col">ROLE</th>
+                <th scope="col">EMAIL</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="employeeRows"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState" hidden>
+            <span class="empty-icon" aria-hidden="true">♙</span>
+            <h3>No employees yet</h3>
+            <p>Add your first employee to start building the directory.</p>
+            <button class="button button-secondary" id="emptyAddButton" type="button">Add employee</button>
+          </div>
+          <div class="loading-state" id="loadingState">Loading employee records…</div>
+        </div>
+        <footer class="table-footer">
+          <span id="resultsLabel">Showing 0 employees</span>
+          <span>Changes are saved automatically</span>
+        </footer>
+      </section>
+      <p class="page-footer">PeopleDesk · Employee management</p>
+    </main>
+
+    <dialog class="employee-dialog" id="employeeDialog">
+      <form id="employeeForm">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">EMPLOYEE RECORD</p>
+            <h2 id="dialogTitle">Add employee</h2>
+          </div>
+          <button class="icon-button" id="closeDialogButton" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <div class="form-grid">
+          <label>Full name<input name="name" autocomplete="name" required maxlength="100" /></label>
+          <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+          <label>Department<input name="department" required maxlength="100" /></label>
+          <label>Role<input name="role" required maxlength="100" /></label>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button class="button button-secondary" id="cancelButton" type="button">Cancel</button>
+          <button class="button button-primary" id="saveButton" type="submit">Save employee</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+Employee Records
+ID: 101 | Name: Olivia Chen | Department: Engineering
+ID: 102 | Name: Noah Patel | Department: Design
+ID: 103 | Name: Ava Martinez | Department: Marketing

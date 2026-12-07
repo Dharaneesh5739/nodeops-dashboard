@@ -1,0 +1,47 @@
+{
+  "name": "my-training-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start:node": "node server.js",
+    "ops-dashboard": "node ops-dashboard/server.js",
+    "ops-cli": "node ops-dashboard/cli.js",
+    "system-info": "node system-info.js",
+    "v8-demo": "node v8-execution.js",
+    "commonjs-demo": "node calculator/main.cjs",
+    "modules-demo": "npm run commonjs-demo && npm run esm-demo",
+    "employee-demo": "node employees/main.cjs",
+    "employee-server": "node employee-management/server.js",
+    "upload-dashboard": "node file-upload/server.js",
+    "file-compression": "node file-compression/server.js",
+    "binary-file-manager": "node binary-file-manager/server.js",
+    "image-processing": "node image-processing/server.js",
+    "file-chunk-processing": "node file-chunk-processing/server.js",
+    "video-streaming": "node video-streaming/server.js",
+    "log-dashboard": "node log-processing/server.js",
+    "order-demo": "node orders/main.cjs",
+    "esm-demo": "node math-esm/main.js",
+    "create-record-files": "node filesystem/create-record-files.js",
+    "update-record-files": "node filesystem/update-record-files.js",
+    "file-operations-demo": "node filesystem/rename-delete-files.js",
+    "sync-async-demo": "node filesystem/sync-async-comparison.js",
+    "routes-server": "node http-routing/server.js",
+    "routes-demo": "node http-routing/demo.js",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.88.0",
+    "vite": "^8.3.4"
+  }
+}

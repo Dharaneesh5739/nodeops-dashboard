@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11131b" />
+    <title>Log processing dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="LogScope home">
+        <span class="brand-mark" aria-hidden="true">⌁</span>
+        <span>LogScope</span>
+      </a>
+      <div class="top-actions">
+        <span class="system-status"><i></i> Streaming parser ready</span>
+        <button class="button button-primary" id="uploadButton" type="button">＋ Upload log</button>
+        <input id="logInput" type="file" accept=".log,.txt,.jsonl,text/plain,application/json" hidden />
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">OBSERVABILITY</p>
+          <h1>Log processing</h1>
+          <p class="subtitle">Search and inspect large log files without loading them all into memory.</p>
+        </div>
+        <div class="stream-badge"><span aria-hidden="true">↯</span> Line-by-line streaming</div>
+      </section>
+
+      <section class="workspace">
+        <aside class="file-panel">
+          <div class="panel-heading">
+            <div><h2>Log files</h2><p id="fileCount">0 files</p></div>
+            <button class="icon-button" id="refreshButton" type="button" aria-label="Refresh log files">↻</button>
+          </div>
+          <label class="file-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="fileSearch" type="search" placeholder="Find a log file" aria-label="Find a log file" />
+          </label>
+          <div class="file-list" id="fileList"></div>
+          <div class="file-empty" id="fileEmpty" hidden>
+            <span aria-hidden="true">▤</span>
+            <strong>No log files found</strong>
+            <small>Upload a .log, .txt, or .jsonl file.</small>
+          </div>
+          <div class="panel-footer">Files are read from <code>data/logs/</code></div>
+        </aside>
+
+        <section class="log-panel">
+          <div class="log-heading">
+            <div class="selected-file">
+              <span class="file-type-icon" aria-hidden="true">LOG</span>
+              <div><h2 id="selectedFileName">Select a log file</h2><p id="fileMeta">Choose a file to view its records</p></div>
+            </div>
+            <div class="stream-indicator"><i></i> Readable stream</div>
+          </div>
+
+          <div class="filter-bar">
+            <label class="record-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="recordSearch" type="search" placeholder="Search messages…" aria-label="Search log messages" />
+            </label>
+            <label class="level-select-label">
+              <span>Level</span>
+              <select id="levelSelect" aria-label="Filter by log level">
+                <option value="ALL">All levels</option>
+                <option value="FATAL">Fatal</option>
+                <option value="ERROR">Error</option>
+                <option value="WARN">Warning</option>
+                <option value="INFO">Info</option>
+                <option value="DEBUG">Debug</option>
+                <option value="TRACE">Trace</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </label>
+            <label class="limit-select-label">
+              <span>Rows</span>
+              <select id="limitSelect" aria-label="Rows per page">
+                <option value="25">25</option>
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+                <option value="200">200</option>
+              </select>
+            </label>
+            <button class="button button-secondary" id="applyFilters" type="button">Apply filters</button>
+          </div>
+
+          <div class="table-toolbar">
+            <span id="resultsSummary">Select a file to load log records</span>
+            <span class="memory-note"><i></i> Results streamed, page limited</span>
+          </div>
+          <div class="log-table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">LINE</th><th scope="col">TIME</th><th scope="col">LEVEL</th><th scope="col">MESSAGE</th></tr>
+              </thead>
+              <tbody id="recordRows"></tbody>
+            </table>
+            <div class="loading-state" id="loadingState" hidden>Reading log records…</div>
+            <div class="records-empty" id="recordsEmpty">
+              <span aria-hidden="true">⌁</span>
+              <strong>Your log records will appear here</strong>
+              <small>Select a file from the library to begin.</small>
+            </div>
+          </div>
+          <div class="pagination">
+            <span id="pageSummary">No records loaded</span>
+            <div>
+              <button class="button button-secondary" id="previousPage" type="button" disabled>← Previous</button>
+              <button class="button button-secondary" id="nextPage" type="button" disabled>Next →</button>
+            </div>
+          </div>
+        </section>
+      </section>
+      <footer class="page-footer"><span>ⓘ</span> Filtering happens on the server as each line streams from disk.</footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

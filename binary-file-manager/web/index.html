@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <title>Binary file manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ByteVault home">
+        <span class="brand-icon" aria-hidden="true">▦</span>
+        <span>ByteVault</span>
+      </a>
+      <div class="topbar-meta"><span class="status-dot"></span> Buffer workspace</div>
+    </header>
+
+    <main class="page">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">NODE.JS FILESYSTEM</p>
+          <h1>Binary file manager</h1>
+          <p class="subtitle">Store, inspect, and write raw bytes with Node.js Buffer operations.</p>
+        </div>
+        <div class="buffer-badge"><span aria-hidden="true">0x</span> Buffer-powered</div>
+      </section>
+
+      <div class="notice" id="notice" role="status" hidden></div>
+
+      <section class="workspace">
+        <aside class="library panel">
+          <div class="panel-heading">
+            <div>
+              <h2>File library <span class="count-badge" id="fileCount">0</span></h2>
+              <p>Stored in data/binary-files/</p>
+            </div>
+            <button class="icon-button" id="refreshButton" type="button" aria-label="Refresh file list">↻</button>
+          </div>
+          <label class="upload-button" for="fileInput">＋ Upload binary file</label>
+          <input id="fileInput" type="file" multiple hidden />
+          <div class="file-list" id="fileList"></div>
+          <div class="empty-state" id="emptyFiles" hidden>
+            <strong>No binary files</strong>
+            <span>Upload a file or write bytes below.</span>
+          </div>
+        </aside>
+
+        <section class="viewer panel" aria-labelledby="viewerTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">BYTE INSPECTOR</p>
+              <h2 id="viewerTitle">Select a file</h2>
+              <p class="file-meta" id="fileMeta">Choose a file to read its bytes</p>
+            </div>
+            <div class="file-actions">
+              <a class="action-button download" id="downloadButton" hidden>Download</a>
+              <button class="action-button delete" id="deleteButton" type="button" hidden>Delete</button>
+            </div>
+          </div>
+          <div class="hex-heading">
+            <span>OFFSET</span>
+            <span>HEX BYTES</span>
+            <span>ASCII</span>
+          </div>
+          <div class="hex-view" id="hexView">
+            <div class="empty-preview">Select a file to inspect its binary contents.</div>
+          </div>
+          <div class="preview-footer" id="previewFooter">Hex preview · first 256 bytes</div>
+        </section>
+      </section>
+
+      <section class="write-panel panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">BUFFER.WRITE</p>
+            <h2>Write bytes from hex</h2>
+            <p>Create or replace a file using hexadecimal byte pairs.</p>
+          </div>
+          <span class="write-icon" aria-hidden="true">✎</span>
+        </div>
+        <form id="writeForm">
+          <label class="field-label" for="binaryName">File name</label>
+          <input id="binaryName" name="name" type="text" maxlength="120" placeholder="example.bin" required />
+          <label class="field-label" for="hexInput">Hex bytes</label>
+          <textarea id="hexInput" name="hex" rows="3" spellcheck="false" placeholder="42 49 4E 00 FF 10" required></textarea>
+          <div class="form-footer">
+            <span>Spaces and line breaks are allowed. Each byte uses two hex digits.</span>
+            <button class="button button-primary" type="submit">Write binary file</button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="page-footer">
+        <span aria-hidden="true">ⓘ</span>
+        Binary files are limited to 10 MB. The inspector displays at most 256 bytes.
+      </footer>
+    </main>
+  </body>
+</html>

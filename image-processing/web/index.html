@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <title>Image processing dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="PixelDesk home">
+        <span class="brand-icon" aria-hidden="true">▧</span>
+        <span>PixelDesk</span>
+      </a>
+      <div class="topbar-meta"><span class="status-dot"></span> Buffer image lab</div>
+    </header>
+
+    <main class="page">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">IMAGE WORKSPACE</p>
+          <h1>Image processing</h1>
+          <p class="subtitle">Upload images, preview the pixels, and inspect metadata read from their binary data.</p>
+        </div>
+        <div class="buffer-badge"><span aria-hidden="true">◈</span> Node.js Buffer</div>
+      </section>
+
+      <div class="notice" id="notice" role="status" hidden></div>
+
+      <section class="dropzone" id="dropzone" aria-label="Image upload drop area">
+        <input id="imageInput" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/bmp" multiple hidden />
+        <div class="upload-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="presentation">
+            <rect x="7" y="9" width="34" height="30" rx="4" />
+            <circle cx="18" cy="19" r="3" />
+            <path d="m9 34 10-10 7 7 5-5 8 8" />
+          </svg>
+        </div>
+        <h2>Drop images to inspect</h2>
+        <p>or <button class="text-button" id="browseButton" type="button">browse your computer</button></p>
+        <span class="drop-hint">PNG · JPEG · GIF · WebP · BMP · up to 20 MB each</span>
+      </section>
+
+      <section class="workspace">
+        <aside class="gallery panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Image library <span class="count-badge" id="imageCount">0</span></h2>
+              <p>Saved in data/images/</p>
+            </div>
+            <button class="icon-button" id="refreshButton" type="button" aria-label="Refresh images">↻</button>
+          </div>
+          <div class="image-list" id="imageList"></div>
+          <div class="empty-state" id="emptyImages" hidden>
+            <strong>No images yet</strong>
+            <span>Upload an image to see its preview and metadata.</span>
+          </div>
+        </aside>
+
+        <section class="inspector panel" aria-labelledby="selectedName">
+          <div class="panel-heading">
+            <div class="selected-heading">
+              <p class="eyebrow">IMAGE INSPECTOR</p>
+              <h2 id="selectedName">Select an image</h2>
+              <p id="selectedSubtitle">Choose an image from the library</p>
+            </div>
+            <div class="image-actions">
+              <a class="action-button download" id="downloadButton" hidden>Download</a>
+              <button class="action-button delete" id="deleteButton" type="button" hidden>Delete</button>
+            </div>
+          </div>
+
+          <div class="preview-frame">
+            <img id="imagePreview" alt="" hidden />
+            <div class="empty-preview" id="emptyPreview">
+              <div class="preview-symbol" aria-hidden="true">▧</div>
+              <strong>Your image preview will appear here</strong>
+              <span>Upload or select an image to inspect it.</span>
+            </div>
+          </div>
+
+          <div class="metadata-grid" id="metadataGrid">
+            <div class="metadata-item"><span>Format</span><strong id="formatValue">—</strong></div>
+            <div class="metadata-item"><span>Dimensions</span><strong id="dimensionsValue">—</strong></div>
+            <div class="metadata-item"><span>File size</span><strong id="sizeValue">—</strong></div>
+            <div class="metadata-item"><span>Color model</span><strong id="colorValue">—</strong></div>
+            <div class="metadata-item"><span>Bit depth</span><strong id="depthValue">—</strong></div>
+            <div class="metadata-item"><span>Buffer bytes</span><strong id="bufferValue">—</strong></div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span aria-hidden="true">ⓘ</span>
+        Metadata is parsed from image headers in Node.js Buffers; previews use the original image bytes.
+      </footer>
+    </main>
+  </body>
+</html>
